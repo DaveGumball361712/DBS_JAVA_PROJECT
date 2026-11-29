@@ -4,31 +4,33 @@
 
 ## Thành viên
 
-| Thành viên | Phần phụ trách |
-|---|---|
-| Lưu Thanh Phúc | DAO kho (nhà cung cấp, phiếu nhập, xuất, kiểm kê), ReportDAO, màn hình Quản lý (6 tab), tích hợp và quản lý repo |
-| Trần Ngọc Đức  | Model, BaseDAO, DAO nhân sự / sản phẩm / bán hàng, màn hình Đăng nhập, Session, ErrorHandler, dữ liệu mẫu |
-| Hoàng Xuân Đạt | SQL bán hàng (view, trigger, procedure, báo cáo), màn hình Thu ngân |
-| Nguyễn Gia Bảo | SQL kho (view, trigger, procedure duyệt phiếu), màn hình Kho |
+### Giảng viên hướng dẫn: Nguyễn Thị Tuyết Hải
+
+| Thành viên     | MSSV       | Phần phụ trách                                                                                                   |
+| -------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| Lưu Thanh Phúc | N24DCCN061 | DAO kho (nhà cung cấp, phiếu nhập, xuất, kiểm kê), ReportDAO, màn hình Quản lý (6 tab), tích hợp và quản lý repo |
+| Trần Ngọc Đức  | N24DCCN017 | Model, BaseDAO, DAO nhân sự / sản phẩm / bán hàng, màn hình Đăng nhập, Session, ErrorHandler, dữ liệu mẫu        |
+| Hoàng Xuân Đạt | N24DCCN011 | SQL bán hàng (view, trigger, procedure, báo cáo), màn hình Thu ngân                                              |
+| Nguyễn Gia Bảo | N24DCCN004 | SQL kho (view, trigger, procedure duyệt phiếu), màn hình Kho                                                     |
 
 ## Yêu cầu
 
 - **JDK 17** trở lên (code dùng pattern matching `instanceof` của Java 16+)
 - **SQL Server** 2019 / 2022 (bản Express hoặc Developer đều được) và **SSMS**
-- **VS Code** với *Extension Pack for Java*
+- **VS Code** với _Extension Pack for Java_
 - Driver JDBC có sẵn trong `WarehouseApp/lib/mssql-jdbc-13.6.0.jre11.jar`
 
 ## Cài đặt database
 
 Mở SSMS, đăng nhập bằng **SQL Server Authentication**, rồi chạy lần lượt các file trong thư mục `database/` (mỗi file bấm F5):
 
-| # | File | Nội dung |
-|---|---|---|
-| 1 | `SQLWarehouseManagement.sql` | Tạo database `WAREHOUSEMANAGEMENT`, 4 schema (HR, CATALOG, WAREHOUSE, SALES) và 24 bảng |
-| 2 | `insertdata_warehousemanagement.sql` | Dữ liệu mẫu: 150 nhân viên, sản phẩm, nhà cung cấp, phiếu, đơn hàng |
-| 3 | `ADVANCED_WAREHOUSE.sql` | View, trigger, procedure phần kho |
-| 4 | `ADVANCED_SALES.sql` | View, trigger, procedure phần bán hàng và báo cáo |
-| 5 | `TEST_WAREHOUSE.sql`, `TEST_SALES.sql` | (Không bắt buộc) Kiểm tra trigger và procedure; các phép thử tự rollback |
+| #   | File                                   | Nội dung                                                                                |
+| --- | -------------------------------------- | --------------------------------------------------------------------------------------- |
+| 1   | `SQLWarehouseManagement.sql`           | Tạo database `WAREHOUSEMANAGEMENT`, 4 schema (HR, CATALOG, WAREHOUSE, SALES) và 24 bảng |
+| 2   | `insertdata_warehousemanagement.sql`   | Dữ liệu mẫu: 150 nhân viên, sản phẩm, nhà cung cấp, phiếu, đơn hàng                     |
+| 3   | `ADVANCED_WAREHOUSE.sql`               | View, trigger, procedure phần kho                                                       |
+| 4   | `ADVANCED_SALES.sql`                   | View, trigger, procedure phần bán hàng và báo cáo                                       |
+| 5   | `TEST_WAREHOUSE.sql`, `TEST_SALES.sql` | (Không bắt buộc) Kiểm tra trigger và procedure; các phép thử tự rollback                |
 
 Muốn dựng lại từ đầu thì tắt ứng dụng Java rồi xóa database cũ trước:
 
@@ -62,17 +64,18 @@ git update-index --skip-worktree WarehouseApp/config/db.properties
 
 ### Tài khoản mẫu
 
-| Vai trò | Username | Mật khẩu | Màn hình |
-|---|---|---|---|
-| Quản lý | `mgr001` | `Pass@001#2026` | Quản lý |
-| Thu ngân | `csh051` | `Pass@051#2026` | Bán hàng |
-| Nhân viên kho | `whs101` | `Pass@101#2026` | Kho |
+| Vai trò       | Username | Mật khẩu        | Màn hình |
+| ------------- | -------- | --------------- | -------- |
+| Quản lý       | `mgr001` | `Pass@001#2026` | Quản lý  |
+| Thu ngân      | `csh051` | `Pass@051#2026` | Bán hàng |
+| Nhân viên kho | `whs101` | `Pass@101#2026` | Kho      |
 
 Mọi tài khoản mẫu theo quy luật: mật khẩu là `Pass@` + 3 số cuối của username + `#2026` (quản lý `mgr001`–`mgr050`, thu ngân `csh051`–`csh100`, nhân viên kho `whs101`–`whs150`).
 
 ## Chức năng theo vai trò
 
 **Quản lý**
+
 - Nhân viên: lọc theo vai trò, thêm / sửa / xóa quản lý, thu ngân, nhân viên kho
 - Sản phẩm: tìm kiếm, lọc thực phẩm / điện tử, hàng sắp hết; thêm / sửa / xóa
 - Loại hàng: cây danh mục cha-con (JTree), sản phẩm theo loại
@@ -81,10 +84,12 @@ Mọi tài khoản mẫu theo quy luật: mật khẩu là `Pass@` + 3 số cu�
 - Báo cáo: doanh thu theo ngày, theo thu ngân, sản phẩm bán chạy, hàng sắp hết, nhập hàng theo nhà cung cấp
 
 **Nhân viên kho**
+
 - Lập phiếu nhập (tồn kho tự cộng), phiếu xuất chờ duyệt (hết hạn, hư hỏng, trả nhà cung cấp), phiếu kiểm kê
 - Xem lịch sử nhập và danh sách hàng sắp hết
 
 **Thu ngân**
+
 - Quét mã vạch, kiểm tra tồn kho, giảm giá, tìm khách theo số điện thoại
 - Thanh toán một hoặc nhiều lần (tiền mặt, chuyển khoản, thẻ)
 
@@ -106,10 +111,10 @@ WarehouseApp/
 
 ## Lỗi thường gặp
 
-| Lỗi | Cách xử lý |
-|---|---|
-| `Khong doc duoc file .../db.properties` | Mở đúng thư mục gốc của repo trong VS Code; chạy bằng cấu hình **Run App** |
-| `No suitable driver` | Kiểm tra `.vscode/settings.json` có `"java.project.referencedLibraries": ["WarehouseApp/lib/**/*.jar"]` |
-| `Connection refused` / `connect timed out` | Bật TCP/IP cổng 1433 trong SQL Server Configuration Manager rồi khởi động lại dịch vụ SQL Server |
-| `Login failed for user 'sa'` | Bật chế độ đăng nhập *SQL Server and Windows Authentication* và đặt mật khẩu cho `sa` |
-| `Invalid object name` / `Could not find stored procedure` | Chưa chạy đủ các file SQL ở mục Cài đặt database |
+| Lỗi                                                       | Cách xử lý                                                                                              |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `Khong doc duoc file .../db.properties`                   | Mở đúng thư mục gốc của repo trong VS Code; chạy bằng cấu hình **Run App**                              |
+| `No suitable driver`                                      | Kiểm tra `.vscode/settings.json` có `"java.project.referencedLibraries": ["WarehouseApp/lib/**/*.jar"]` |
+| `Connection refused` / `connect timed out`                | Bật TCP/IP cổng 1433 trong SQL Server Configuration Manager rồi khởi động lại dịch vụ SQL Server        |
+| `Login failed for user 'sa'`                              | Bật chế độ đăng nhập _SQL Server and Windows Authentication_ và đặt mật khẩu cho `sa`                   |
+| `Invalid object name` / `Could not find stored procedure` | Chưa chạy đủ các file SQL ở mục Cài đặt database                                                        |
